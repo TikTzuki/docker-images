@@ -2,7 +2,8 @@ version: '3.7'
 
 # Settings and configurations that are common for all containers
 x-minio-common: &minio-common
-  image: quay.io/minio/minio:RELEASE.2023-02-10T18-48-39Z
+  # NOTE: MinIO stopped publishing free Docker images after Oct 2025. This is the last available release.
+  image: quay.io/minio/minio:RELEASE.2025-10-15T17-29-55Z
   command: server --console-address ":9001" http://minio{1...2}/data{1...2}
   expose:
     - "9000"
@@ -37,7 +38,7 @@ services:
       - data2-2:/data2
 
   nginx:
-    image: nginx:1.19.2-alpine
+    image: nginx:1.28-alpine
     container_name: minio-gw
     hostname: nginx
     volumes:

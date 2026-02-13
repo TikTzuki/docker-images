@@ -1,7 +1,7 @@
 version: '2'
 services:
  rabbitmq:
-  image: rabbitmq:3-management
+   image: rabbitmq:4.2-management
   container_name: rabbitmq
   hostname: rabbitmq
   restart: unless-stopped
@@ -18,7 +18,7 @@ services:
  rabbitmq-setup:
   build: .
   container_name: rabbitmq-setup
-  image: rabbitmq:3-management
+  image: rabbitmq:4.2-management
   restart: "no"
   command: sh -c "rabbitmq-plugins enable rabbitmq_web_stomp"
   volumes:

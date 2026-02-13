@@ -1,7 +1,7 @@
 version: "3"
 services:
   zipkin:
-    image: openzipkin/zipkin:2
+    image: openzipkin/zipkin:3.5.1
     container_name: zipkin
     restart: unless-stopped
     ports:

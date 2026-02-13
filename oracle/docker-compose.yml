@@ -5,7 +5,8 @@ services:
     # To connect to the DB:
     #   docker exec -it postgres bash -c 'psql -U $POSTGRES_USER $POSTGRES_DB'
     # *-----------------------------*
-    image: tiktzuki/oracle:21.3.0-ee
+    # NOTE: tiktzuki/oracle:21.3.0-ee not found on Docker Hub, replaced with gvenzl/oracle-free
+    image: gvenzl/oracle-free:23-slim
     container_name: oracle
     restart: unless-stopped
     ports:

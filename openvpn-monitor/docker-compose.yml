@@ -1,7 +1,6 @@
-version: "2"
 services:
   openvpn-monitor:
-    image: ruimarinho/openvpn-monitor
+    image: ruimarinho/openvpn-monitor:latest
     container_name: openvpn-monitor
     restart: unless-stopped
     ports:
